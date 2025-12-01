@@ -34,7 +34,7 @@ export const CameraView: React.FC<CameraViewProps> = ({ onCapture, onClose }) =>
       }
     } catch (err) {
       console.error("Camera Error:", err);
-      setError("Unable to access camera. Please ensure permissions are granted.");
+      setError("Tidak dapat mengakses kamera. Pastikan izin telah diberikan.");
     }
   }, [facingMode]);
 
@@ -100,7 +100,7 @@ export const CameraView: React.FC<CameraViewProps> = ({ onCapture, onClose }) =>
         {/* Guide overlay */}
         <div className="absolute border-2 border-white/50 rounded-lg w-3/4 h-1/3 pointer-events-none"></div>
         <p className="absolute bottom-32 text-white/80 text-sm font-medium bg-black/40 px-3 py-1 rounded-full">
-          Align math problem in box
+          Posisikan soal di dalam kotak
         </p>
       </div>
 

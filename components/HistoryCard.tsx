@@ -8,7 +8,7 @@ interface HistoryCardProps {
 }
 
 export const HistoryCard: React.FC<HistoryCardProps> = ({ item, onClick }) => {
-  const dateStr = new Date(item.timestamp).toLocaleString(undefined, {
+  const dateStr = new Date(item.timestamp).toLocaleString('id-ID', {
     month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
   });
 

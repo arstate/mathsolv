@@ -1,6 +1,6 @@
 {
   "name": "MathScan Solv",
-  "description": "Snap a photo of any math problem. Get instant solutions, step-by-step logic, and analysis for multiple choice questions.",
+  "description": "Foto soal matematika apa saja. Dapatkan jawaban instan, langkah-langkah pengerjaan, dan analisa soal pilihan ganda.",
   "requestFramePermissions": [
     "camera"
   ]

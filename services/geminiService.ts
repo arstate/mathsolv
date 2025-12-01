@@ -19,14 +19,14 @@ export const solveMathProblem = async (base64Image: string): Promise<MathSolutio
             },
           },
           {
-            text: `You are an expert Math Tutor and Solver. Analyze the image provided.
+            text: `Anda adalah Tutor Matematika dan Pemecah Soal Ahli. Analisis gambar yang diberikan.
             
-            1. Extract the text and mathematical notation from the image accurately.
-            2. Identify the type of problem (e.g., Arithmetic, Algebra, Geometry, Word Problem, Multiple Choice).
-            3. Solve the problem step-by-step showing logical reasoning.
-            4. If the question contains multiple choice options (A, B, C, D), identify the correct option and explain why the others are wrong if applicable.
-            5. IMPORTANT: Detect the language of the question (e.g., Indonesian, English) and provide the 'explanation' and 'steps' in that SAME language.
-            6. Return the result strictly as a JSON object matching the schema.`
+            1. Ekstrak teks dan notasi matematika dari gambar secara akurat.
+            2. Identifikasi jenis soal (misal: Aritmatika, Aljabar, Geometri, Soal Cerita, Pilihan Ganda).
+            3. Selesaikan soal langkah demi langkah dengan penalaran logis menggunakan BAHASA INDONESIA.
+            4. Jika soal adalah Pilihan Ganda (A, B, C, D), tentukan opsi yang benar dan jelaskan mengapa opsi lain salah jika perlu.
+            5. PENTING: Semua output (penjelasan, langkah-langkah) HARUS dalam BAHASA INDONESIA, terlepas dari bahasa asli soal.
+            6. Kembalikan hasil hanya sebagai objek JSON sesuai skema.`
           },
         ],
       },
@@ -35,15 +35,15 @@ export const solveMathProblem = async (base64Image: string): Promise<MathSolutio
         responseSchema: {
           type: Type.OBJECT,
           properties: {
-            questionText: { type: Type.STRING, description: "The extracted question from the image" },
-            solutionType: { type: Type.STRING, enum: ["Step-by-Step", "Multiple Choice", "General"] },
-            finalAnswer: { type: Type.STRING, description: "The final concise result or correct option" },
+            questionText: { type: Type.STRING, description: "Teks soal yang diekstrak dari gambar" },
+            solutionType: { type: Type.STRING, enum: ["Langkah-demi-Langkah", "Pilihan Ganda", "Umum"] },
+            finalAnswer: { type: Type.STRING, description: "Hasil akhir yang ringkas atau opsi jawaban yang benar" },
             steps: { 
               type: Type.ARRAY, 
               items: { type: Type.STRING },
-              description: "Logical steps taken to reach the solution in the detected language" 
+              description: "Langkah-langkah logis penyelesaian dalam Bahasa Indonesia" 
             },
-            explanation: { type: Type.STRING, description: "A summary explanation in the detected language" }
+            explanation: { type: Type.STRING, description: "Ringkasan penjelasan dalam Bahasa Indonesia" }
           },
           required: ["questionText", "solutionType", "finalAnswer", "steps", "explanation"]
         }
@@ -53,11 +53,11 @@ export const solveMathProblem = async (base64Image: string): Promise<MathSolutio
     if (response.text) {
       return JSON.parse(response.text) as MathSolution;
     } else {
-      throw new Error("No response text from Gemini");
+      throw new Error("Tidak ada respon dari Gemini");
     }
 
   } catch (error) {
     console.error("Gemini Solve Error:", error);
-    throw new Error("Failed to analyze the math problem. Please try again.");
+    throw new Error("Gagal menganalisa soal matematika. Silakan coba lagi.");
   }
 };

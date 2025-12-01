@@ -36,7 +36,7 @@ export const ImageCropper: React.FC<ImageCropperProps> = ({ imageSrc, onCropComp
       onCropComplete(croppedImage);
     } catch (e) {
       console.error(e);
-      alert('Failed to crop image');
+      alert('Gagal memotong gambar');
     } finally {
       setIsProcessing(false);
     }
@@ -79,7 +79,7 @@ export const ImageCropper: React.FC<ImageCropperProps> = ({ imageSrc, onCropComp
             disabled={isProcessing}
             className="flex-1 py-3 px-4 rounded-xl bg-gray-800 text-white font-medium flex items-center justify-center gap-2 active:bg-gray-700 transition-colors"
           >
-            <X size={20} /> Retake
+            <X size={20} /> Ulang
           </button>
           
           <button
@@ -87,9 +87,9 @@ export const ImageCropper: React.FC<ImageCropperProps> = ({ imageSrc, onCropComp
             disabled={isProcessing}
             className="flex-1 py-3 px-4 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center gap-2 active:bg-blue-700 transition-colors shadow-lg shadow-blue-900/50"
           >
-            {isProcessing ? 'Processing...' : (
+            {isProcessing ? 'Memproses...' : (
               <>
-                <Check size={20} /> Analyze
+                <Check size={20} /> Analisa
               </>
             )}
           </button>

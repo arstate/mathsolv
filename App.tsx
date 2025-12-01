@@ -55,7 +55,7 @@ export default function App() {
       setScreen(ScreenState.RESULT);
     } catch (error) {
       console.error(error);
-      alert("Failed to analyze image. Please try again or check your connection.");
+      alert("Gagal menganalisa gambar. Cek koneksi internet Anda atau coba lagi.");
       setScreen(ScreenState.HOME);
     }
   };
@@ -73,7 +73,7 @@ export default function App() {
         <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-2">
           Math Solv <Sparkles className="text-yellow-500 w-6 h-6" />
         </h1>
-        <p className="text-gray-500 mt-1">AI-Powered Math Assistant</p>
+        <p className="text-gray-500 mt-1">Asisten Matematika AI</p>
       </header>
 
       <div className="mb-6">
@@ -82,8 +82,8 @@ export default function App() {
           className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-6 text-white shadow-lg shadow-blue-200 active:scale-[0.98] transition-transform cursor-pointer flex items-center justify-between"
         >
           <div>
-            <h2 className="text-xl font-bold">Scan New Problem</h2>
-            <p className="text-blue-100 text-sm mt-1">Solve Algebra, Calculus, & more</p>
+            <h2 className="text-xl font-bold">Pindai Soal Baru</h2>
+            <p className="text-blue-100 text-sm mt-1">Solusi Aljabar, Kalkulus & Lainnya</p>
           </div>
           <div className="h-12 w-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
             <Camera size={24} />
@@ -91,14 +91,14 @@ export default function App() {
         </div>
       </div>
 
-      <h2 className="text-lg font-bold text-gray-800 mb-4">Recent Scans</h2>
+      <h2 className="text-lg font-bold text-gray-800 mb-4">Riwayat Pindai</h2>
       
       {history.length === 0 ? (
         <div className="text-center py-12 text-gray-400">
           <div className="bg-gray-100 h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-3">
              <Camera size={32} className="opacity-50" />
           </div>
-          <p>No scans yet. Start solving!</p>
+          <p>Belum ada riwayat. Mulai memindai!</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -120,9 +120,9 @@ export default function App() {
   const renderAnalyzing = () => (
     <div className="min-h-screen flex flex-col items-center justify-center bg-white px-6">
       <Loader2 className="h-16 w-16 text-blue-600 animate-spin mb-6" />
-      <h2 className="text-2xl font-bold text-gray-800 text-center">Analyzing Problem...</h2>
+      <h2 className="text-2xl font-bold text-gray-800 text-center">Menganalisa Soal...</h2>
       <p className="text-gray-500 mt-3 text-center max-w-xs">
-        Gemini AI is reading the math problem and calculating the steps.
+        Gemini AI sedang membaca soal dan menghitung langkah pengerjaan.
       </p>
     </div>
   );
@@ -151,7 +151,7 @@ export default function App() {
           <div className="absolute top-4 right-4">
              <button 
               onClick={() => {
-                if(confirm('Delete this scan?')) deleteHistoryItem(currentScan.id);
+                if(confirm('Hapus hasil pindai ini?')) deleteHistoryItem(currentScan.id);
               }}
               className="p-2 bg-red-500/80 text-white rounded-full backdrop-blur-md"
             >
@@ -165,7 +165,7 @@ export default function App() {
             <div className="flex justify-between items-start mb-4">
                <div className="flex-1 mr-2">
                   <h2 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">
-                    Question
+                    Pertanyaan
                   </h2>
                   <p className="text-lg font-medium text-gray-900 leading-snug">
                     {solution.questionText}
@@ -178,7 +178,7 @@ export default function App() {
             
             <div className="border-t border-gray-100 my-4 pt-4">
               <h2 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-                Result
+                Jawaban
               </h2>
               <div className="text-2xl font-bold text-green-600 bg-green-50 p-4 rounded-lg border border-green-100 break-words">
                 {solution.finalAnswer}
@@ -187,7 +187,7 @@ export default function App() {
 
              <div className="mt-4">
               <h2 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-                Explanation
+                Penjelasan
               </h2>
               <p className="text-gray-700 italic border-l-4 border-blue-500 pl-3 text-sm">
                 {solution.explanation}
@@ -198,7 +198,7 @@ export default function App() {
           <div className="bg-white rounded-2xl shadow-lg p-6">
             <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
               <div className="h-2 w-2 bg-blue-500 rounded-full" />
-              Steps to Solve
+              Langkah Penyelesaian
             </h3>
             <div className="space-y-4">
               {solution.steps.map((step, idx) => (

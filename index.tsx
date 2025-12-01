@@ -26,13 +26,13 @@ class ErrorBoundary extends React.Component<{children: React.ReactNode}, {hasErr
     if (this.state.hasError) {
       return (
         <div style={{ padding: '20px', textAlign: 'center', fontFamily: 'sans-serif' }}>
-          <h2 style={{ color: '#ef4444' }}>Something went wrong.</h2>
+          <h2 style={{ color: '#ef4444' }}>Terjadi Kesalahan.</h2>
           <p style={{ color: '#374151' }}>{this.state.error?.message}</p>
           <button 
             onClick={() => window.location.reload()}
             style={{ marginTop: '20px', padding: '10px 20px', background: '#2563eb', color: 'white', border: 'none', borderRadius: '8px' }}
           >
-            Reload App
+            Muat Ulang Aplikasi
           </button>
         </div>
       );
