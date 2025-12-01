@@ -1,6 +1,7 @@
 export enum ScreenState {
   HOME = 'HOME',
   CAMERA = 'CAMERA',
+  CROP = 'CROP',
   ANALYZING = 'ANALYZING',
   RESULT = 'RESULT',
   ERROR = 'ERROR'
@@ -24,4 +25,11 @@ export interface ScanHistoryItem {
 export interface CameraError {
   type: 'PERMISSION' | 'DEVICE' | 'UNKNOWN';
   message: string;
+}
+
+export interface Area {
+  width: number;
+  height: number;
+  x: number;
+  y: number;
 }

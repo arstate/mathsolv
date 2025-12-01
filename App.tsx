@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { CameraView } from './components/CameraView';
 import { HistoryCard } from './components/HistoryCard';
+import { ImageCropper } from './components/ImageCropper';
 import { solveMathProblem } from './services/geminiService';
 import { ScreenState, ScanHistoryItem, MathSolution } from './types';
 import { Camera, ArrowLeft, Loader2, Trash2, Sparkles } from 'lucide-react';
@@ -11,6 +12,7 @@ export default function App() {
   const [screen, setScreen] = useState<ScreenState>(ScreenState.HOME);
   const [history, setHistory] = useState<ScanHistoryItem[]>([]);
   const [currentScan, setCurrentScan] = useState<ScanHistoryItem | null>(null);
+  const [tempImage, setTempImage] = useState<string | null>(null);
   
   // Load history on mount
   useEffect(() => {
@@ -29,15 +31,22 @@ export default function App() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
   }, [history]);
 
-  const handleCapture = async (base64Image: string) => {
+  // Step 1: Capture Image -> Go to Crop
+  const handleCameraCapture = (base64Image: string) => {
+    setTempImage(base64Image);
+    setScreen(ScreenState.CROP);
+  };
+
+  // Step 2: Crop Confirmed -> Go to Analyze
+  const handleCropComplete = async (croppedImage: string) => {
     setScreen(ScreenState.ANALYZING);
     try {
-      const solution: MathSolution = await solveMathProblem(base64Image);
+      const solution: MathSolution = await solveMathProblem(croppedImage);
       
       const newItem: ScanHistoryItem = {
         id: Date.now().toString(),
         timestamp: Date.now(),
-        imageUrl: base64Image,
+        imageUrl: croppedImage,
         solution: solution
       };
 
@@ -214,8 +223,18 @@ export default function App() {
       {screen === ScreenState.HOME && renderHome()}
       {screen === ScreenState.CAMERA && (
         <CameraView 
-          onCapture={handleCapture} 
+          onCapture={handleCameraCapture} 
           onClose={() => setScreen(ScreenState.HOME)} 
+        />
+      )}
+      {screen === ScreenState.CROP && tempImage && (
+        <ImageCropper
+          imageSrc={tempImage}
+          onCropComplete={handleCropComplete}
+          onCancel={() => {
+            setTempImage(null);
+            setScreen(ScreenState.CAMERA);
+          }}
         />
       )}
       {screen === ScreenState.ANALYZING && renderAnalyzing()}
