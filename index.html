@@ -12,6 +12,10 @@
       .no-scrollbar::-webkit-scrollbar { display: none; }
       .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
+    <script>
+      // Polyfill for process.env to prevent "process is not defined" crash in browser
+      window.process = window.process || { env: {} };
+    </script>
   <script type="importmap">
 {
   "imports": {
@@ -20,7 +24,7 @@
     "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
     "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
     "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react-easy-crop": "https://esm.sh/react-easy-crop@5.0.0",
+    "react-easy-crop": "https://esm.sh/react-easy-crop@5.0.0?external=react,react-dom",
     "tslib": "https://esm.sh/tslib@2.6.0"
   }
 }
