@@ -1,10 +1,20 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { MathSolution } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Remove top-level initialization to prevent startup crashes if key is missing
+// const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export const solveMathProblem = async (base64Image: string): Promise<MathSolution> => {
   try {
+    // Initialize AI client lazily when the function is called
+    // This ensures window.process.env.API_KEY is ready
+    const apiKey = process.env.API_KEY;
+    if (!apiKey) {
+      throw new Error("API Key tidak ditemukan.");
+    }
+    
+    const ai = new GoogleGenAI({ apiKey: apiKey });
+
     // Strip header if present to get raw base64
     const cleanBase64 = base64Image.replace(/^data:image\/(png|jpg|jpeg);base64,/, "");
 
@@ -58,6 +68,6 @@ export const solveMathProblem = async (base64Image: string): Promise<MathSolutio
 
   } catch (error) {
     console.error("Gemini Solve Error:", error);
-    throw new Error("Gagal menganalisa soal matematika. Silakan coba lagi.");
+    throw new Error("Gagal menganalisa soal matematika. Pastikan API Key benar dan coba lagi.");
   }
 };

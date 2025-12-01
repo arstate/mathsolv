@@ -13,8 +13,13 @@
       .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
     <script>
-      // Polyfill for process.env to prevent "process is not defined" crash in browser
-      window.process = window.process || { env: {} };
+      // Polyfill for process.env to prevent "process is not defined" crash
+      // and inject API KEY directly for client-side Vercel deployment
+      window.process = window.process || { 
+        env: {
+          API_KEY: "AIzaSyAdJzHJ5hOptBYTRyv-PRv1xnvvHJuQN-Q"
+        } 
+      };
     </script>
   <script type="importmap">
 {
