@@ -1,0 +1,7 @@
+{
+  "name": "MathScan Solv",
+  "description": "Snap a photo of any math problem. Get instant solutions, step-by-step logic, and analysis for multiple choice questions.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
